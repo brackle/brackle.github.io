@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="12 12 96 96" width="96" height="96">
+  <title>Brackle</title>
+  <mask id="fold" maskUnits="userSpaceOnUse" x="-200" y="-200" width="1000" height="600">
+    <rect x="-200" y="-200" width="1000" height="600" fill="#fff"/>
+    <path d="M39 60 H66 A15.5 15.5 0 0 1 66 91 H39 Z" fill="none" stroke="#000" stroke-width="20" stroke-linejoin="round"/>
+  </mask>
+  <path d="M39 60 V29 H62 A15.5 15.5 0 0 1 62 60 Z" fill="none" stroke="#5B5BD6" stroke-width="14" stroke-linejoin="round" mask="url(#fold)"/>
+  <path d="M39 60 H66 A15.5 15.5 0 0 1 66 91 H39 Z" fill="none" stroke="#14162B" stroke-width="14" stroke-linejoin="round"/>
+</svg>
