@@ -80,44 +80,34 @@
 </div>
 </div></section>
 
-<section class="section" id="custom"><div class="wrap">
-  <div class="idea-grid">
+<section class="section" id="ideas"><span id="custom" class="anchor" aria-hidden="true"></span><div class="wrap">
+  <div class="idea-grid" data-idea>
     <div>
-      <div class="eyebrow">Custom work</div>
-      <h2>Need something built for your team?</h2>
-      <p class="lead" style="margin-top:var(--s-4)">When a ready-made app doesn't fit, we can build one for you. Custom work is paid, and made for your team only.</p>
-      <div class="grid grid-2" style="margin-top:var(--s-6)">
-        <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></div><h3>Atlassian apps</h3><p>Apps for Confluence or Jira Cloud, built on Forge and installed only on your site.</p></div>
-        <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4c-2 0-3 1-3 3v2c0 1.5-1 3-2 3 1 0 2 1.5 2 3v2c0 2 1 3 3 3M16 4c2 0 3 1 3 3v2c0 1.5 1 3 2 3-1 0-2 1.5-2 3v2c0 2-1 3-3 3"/></svg></div><h3>Scripts and automations</h3><p>Bash and Python scripts that move, clean up or report on your data, so a weekly chore runs by itself.</p></div>
+      <div class="eyebrow">Work with us</div>
+      <h2>Tell us what you need</h2>
+      <p class="lead" style="margin-top:var(--s-4)">Got a job in Confluence or Jira that takes too long, or that you do by hand every week? Describe it, then choose how you'd like us to help.</p>
+      <div class="mode-cards" role="group" aria-label="How should we help?">
+        <button type="button" class="mode-card" data-mode="idea" aria-pressed="true">
+          <span class="mode-top"><b>Suggest an idea</b><span class="mode-tag">Free</span></span>
+          <span>We read every idea. The problems many teams share are the ones we build apps for next, and if we build yours, you hear first.</span>
+        </button>
+        <button type="button" class="mode-card" data-mode="custom" aria-pressed="false">
+          <span class="mode-top"><b>Build it for my team</b><span class="mode-tag paid">Paid</span></span>
+          <span>Atlassian apps for Confluence or Jira Cloud, installed only on your site, or Bash and Python scripts and automations.</span>
+        </button>
       </div>
-    </div>
-    <div class="card idea-card">
-      <h3>How it works</h3>
-      <ol class="next-list">
-        <li><i class="n">1</i><div><b>Tell us what you need</b><span>What you do today, and what you'd like to happen instead.</span></div></li>
-        <li><i class="n">2</i><div><b>We agree the scope and price</b><span>We ask questions first. Scope, price and who owns the code are agreed in writing before any work starts.</span></div></li>
-        <li><i class="n">3</i><div><b>We build, test and hand it over</b><span>You get the finished app or script, with notes on how to run it.</span></div></li>
-      </ol>
-      <div class="btn-row"><a class="btn btn-primary" href="mailto:support@brackle.dev?subject=Custom%20work">Talk about custom work <span class="arrow" aria-hidden="true">→</span></a></div>
-      <p class="small muted" style="margin-top:var(--s-4)">Opens an email to support@brackle.dev.</p>
-    </div>
-  </div>
-</div></section>
-
-<section class="section section-soft" id="ideas"><div class="wrap">
-  <div class="idea-grid">
-    <div>
-      <div class="eyebrow">Ideas</div>
-      <h2>What slows your team down?</h2>
-      <p class="lead" style="margin-top:var(--s-4)">Got a job in Confluence or Jira that takes too long, or that you do by hand every week? Tell us about it. We read every idea, and the problems many teams share are the ones we look at next.</p>
-      <p class="small muted" style="margin-top:var(--s-3)">Ideas are free to share. Need it built just for your team? That's <a href="#custom">custom work</a>.</p>
-      <ol class="next-list">
+      <ol class="next-list" data-steps="idea">
         <li><i class="n">1</i><div><b>You describe the problem</b><span>A few lines is enough. No need to design the app.</span></div></li>
         <li><i class="n">2</i><div><b>We read it</b><span>If you leave your email, we may ask a question. We aim to reply within 2 business days.</span></div></li>
         <li><i class="n">3</i><div><b>If we build it, you hear first</b><span>We only email you about your idea. No newsletters.</span></div></li>
       </ol>
+      <ol class="next-list" data-steps="custom" hidden>
+        <li><i class="n">1</i><div><b>You describe what you need</b><span>What you do today, and what you'd like to happen instead.</span></div></li>
+        <li><i class="n">2</i><div><b>We agree the scope and price</b><span>We ask questions first. Scope, price and who owns the code are agreed in writing before any work starts.</span></div></li>
+        <li><i class="n">3</i><div><b>We build, test and hand it over</b><span>You get the finished app or script, with notes on how to run it.</span></div></li>
+      </ol>
     </div>
-    <div class="card idea-card" data-idea>
+    <div class="card idea-card">
       <form novalidate data-idea-form>
         <div class="field">
           <span class="label" id="idea-tool">Where does it happen?</span>
@@ -129,9 +119,9 @@
           </div>
         </div>
         <div class="field">
-          <label for="idea-text">What would you like to be easier?</label>
+          <label for="idea-text" data-text-label>What would you like to be easier?</label>
           <textarea class="textarea" id="idea-text" maxlength="1000" placeholder="For example: every Friday I copy the status table from 12 project pages into one report by hand."></textarea>
-          <div class="chips">
+          <div class="chips" data-examples>
             <span class="hint" style="align-self:center">Need a start?</span>
             <button type="button" class="chip ghost" data-example="Every week I copy tables from many pages into one report by hand.">Weekly reports</button>
             <button type="button" class="chip ghost" data-example="Old pages pile up and nobody knows which ones are out of date.">Out-of-date pages</button>
@@ -140,22 +130,22 @@
           <div class="count"><span data-idea-count>0</span> / 1000</div>
         </div>
         <div class="field">
-          <label for="idea-mail">Your email <span class="hint">optional, only if you'd like a reply</span></label>
+          <label for="idea-mail">Your email <span class="hint" data-mail-hint>optional, only if you'd like a reply</span></label>
           <input class="input" id="idea-mail" type="email" autocomplete="email" placeholder="you@company.com">
         </div>
         <div class="form-foot">
-          <span class="small">Opens your email app with your idea filled in. You press send.</span>
-          <button class="btn btn-primary" type="submit">Send idea <span class="arrow" aria-hidden="true">→</span></button>
+          <span class="small">Opens your email app with this filled in. You press send.</span>
+          <button class="btn btn-primary" type="submit"><span data-submit-label>Send idea</span> <span class="arrow" aria-hidden="true">→</span></button>
         </div>
         <p class="form-error" role="alert" data-idea-error></p>
       </form>
       <div data-idea-done hidden>
         <div class="done-tick" aria-hidden="true">✓</div>
         <h3>Your email app should now be open</h3>
-        <p class="muted" style="margin-top:var(--s-2)">Your idea is filled in, ready to send to support@brackle.dev. Thank you.</p>
-        <p class="small muted" style="margin-top:var(--s-5)">Nothing opened? Copy your idea and send it from any email account.</p>
+        <p class="muted" style="margin-top:var(--s-2)">Your message is filled in, ready to send to support@brackle.dev. Thank you.</p>
+        <p class="small muted" style="margin-top:var(--s-5)">Nothing opened? Copy your message and send it from any email account.</p>
         <div class="btn-row" style="margin-top:var(--s-3)">
-          <button class="btn btn-secondary btn-sm" type="button" data-copy="idea">Copy my idea</button>
+          <button class="btn btn-secondary btn-sm" type="button" data-copy="idea">Copy my message</button>
           <button class="btn btn-secondary btn-sm" type="button" data-copy="email">Copy email address</button>
           <button class="btn btn-sm" type="button" data-idea-reset style="color:var(--muted)">Write another</button>
         </div>
@@ -163,7 +153,8 @@
     </div>
   </div>
 </div></section>
-<section class="section"><div class="wrap">
+
+<section class="section section-soft"><div class="wrap">
   <div class="idea-grid">
     <div>
       <div class="eyebrow">Who we are</div>

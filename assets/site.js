@@ -24,15 +24,39 @@
   });
 })();
 
-// Idea box: builds an email to support@brackle.dev in the visitor's own email app. Nothing is sent from this page.
+// Work with us: an idea (free) or custom work (paid). Builds an email to support@brackle.dev in the visitor's
+// own email app. Nothing is sent from this page.
 (function () {
   var box = document.querySelector('[data-idea]');
   if (!box) return;
   var EMAIL = 'support@brackle.dev';
+  var MODES = {
+    idea: { label: 'What would you like to be easier?', placeholder: 'For example: every Friday I copy the status table from 12 project pages into one report by hand.',
+      hint: "optional, only if you'd like a reply", submit: 'Send idea', subject: 'App idea: ', mailRequired: false, examples: true },
+    custom: { label: 'What do you need built?', placeholder: 'For example: a script that moves pages between spaces every month, or a small Jira app for our team.',
+      hint: 'needed, so we can reply with questions and a price', submit: 'Ask about custom work', subject: 'Custom work: ', mailRequired: true, examples: false }
+  };
+  var mode = 'idea', last = '';
   var form = box.querySelector('[data-idea-form]'), done = box.querySelector('[data-idea-done]');
   var text = box.querySelector('#idea-text'), mail = box.querySelector('#idea-mail');
   var count = box.querySelector('[data-idea-count]'), error = box.querySelector('[data-idea-error]');
-  var tools = box.querySelectorAll('[data-idea-tool] button'), last = '';
+  var tools = box.querySelectorAll('[data-idea-tool] button'), modes = box.querySelectorAll('[data-mode]');
+
+  function setMode(m) {
+    mode = m; var c = MODES[m];
+    modes.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-mode') === m ? 'true' : 'false'); });
+    box.querySelectorAll('[data-steps]').forEach(function (l) { l.hidden = l.getAttribute('data-steps') !== m; });
+    box.querySelector('[data-text-label]').textContent = c.label;
+    text.placeholder = c.placeholder;
+    box.querySelector('[data-mail-hint]').textContent = c.hint;
+    box.querySelector('[data-submit-label]').textContent = c.submit;
+    box.querySelector('[data-examples]').hidden = !c.examples;
+    mail.required = c.mailRequired;
+    error.textContent = '';
+  }
+  modes.forEach(function (b) { b.addEventListener('click', function () { setMode(b.getAttribute('data-mode')); }); });
+  function fromHash() { if (location.hash === '#custom') setMode('custom'); else if (location.hash === '#ideas') setMode('idea'); }
+  window.addEventListener('hashchange', fromHash); fromHash();
 
   tools.forEach(function (b) {
     b.addEventListener('click', function () { tools.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); });
@@ -44,12 +68,14 @@
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    var c = MODES[mode];
     var tool = (box.querySelector('[data-idea-tool] [aria-pressed="true"]') || {}).textContent || 'Not said';
-    var idea = text.value.trim(), reply = mail.value.trim();
-    if (idea.length < 10) { error.textContent = 'Please describe the problem in a few words first.'; text.focus(); return; }
-    if (reply && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(reply)) { error.textContent = "That email address doesn't look right. You can also leave it empty."; mail.focus(); return; }
-    last = 'Where: ' + tool + '\n\n' + idea + (reply ? '\n\nReply to: ' + reply : '');
-    window.location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('App idea: ' + tool) + '&body=' + encodeURIComponent(last);
+    var body = text.value.trim(), reply = mail.value.trim();
+    if (body.length < 10) { error.textContent = 'Please describe it in a few words first.'; text.focus(); return; }
+    if (c.mailRequired && !reply) { error.textContent = 'Please add your email, so we can reply with questions and a price.'; mail.focus(); return; }
+    if (reply && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(reply)) { error.textContent = "That email address doesn't look right."; mail.focus(); return; }
+    last = (mode === 'custom' ? 'Request: custom work (paid)\n' : 'Request: app idea\n') + 'Where: ' + tool + '\n\n' + body + (reply ? '\n\nReply to: ' + reply : '');
+    window.location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(c.subject + tool) + '&body=' + encodeURIComponent(last);
     form.hidden = true; done.hidden = false;
   });
 
