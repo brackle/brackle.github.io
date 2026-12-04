@@ -76,7 +76,35 @@
 </div>
 </div></section>
 
-<section class="section"><div class="wrap">
+<section class="section" id="try-it"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Try it</div><h2>See an export before you install</h2><p>A sample Confluence table. Pick a format to see what Table Exporter gives you. This demo uses made-up data and runs in your browser.</p></div>
+  <div class="demo" data-demo>
+    <div class="card">
+      <p class="small muted" style="margin-bottom:var(--s-3)">On the Confluence page</p>
+      <div class="xl-wrap"><table class="demo-table">
+        <tr><th scope="col">Task</th><th scope="col">Owner</th><th scope="col">Status</th><th scope="col">Due</th></tr>
+        <tr><td>New homepage</td><td>Priya Shah</td><td><span class="lozenge lz-done">DONE</span></td><td>2 Dec 2026</td></tr>
+        <tr><td>Pricing page</td><td>Maria Lopez</td><td><span class="lozenge lz-prog">IN PROGRESS</span></td><td>10 Dec 2026</td></tr>
+        <tr><td>Blog migration</td><td>Tom Becker</td><td><span class="lozenge lz-risk">AT RISK</span></td><td>12 Dec 2026</td></tr>
+      </table></div>
+    </div>
+    <div class="card">
+      <div class="tabs" role="group" aria-label="Export format">
+        <button type="button" data-format="xlsx" aria-pressed="true">Excel</button>
+        <button type="button" data-format="csv" aria-pressed="false">CSV</button>
+        <button type="button" data-format="json" aria-pressed="false">JSON</button>
+      </div>
+      <div data-demo-out aria-live="polite"></div>
+      <div class="form-foot" style="margin-top:var(--s-4)">
+        <span class="small" data-demo-note></span>
+        <button class="btn btn-secondary btn-sm" type="button" data-demo-download hidden>Download sample</button>
+      </div>
+    </div>
+  </div>
+  <div class="btn-row"><a class="btn btn-secondary" href="/atlassian/apps/table-exporter/">See everything Table Exporter does <span class="arrow" aria-hidden="true">→</span></a></div>
+</div></section>
+
+<section class="section section-soft"><div class="wrap">
   <div class="section-head"><div class="eyebrow">How we work</div><h2>What you can expect from us</h2></div>
   <div class="grid grid-3">
     <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div><h3>One job, done well</h3><p>Each app solves one clear problem, with no extra screens to learn and no settings to set up first.</p></div>
@@ -85,8 +113,67 @@
   </div>
 </div></section>
 
+
+<section class="section" id="ideas"><div class="wrap">
+  <div class="idea-grid">
+    <div>
+      <div class="eyebrow">Ideas</div>
+      <h2>What slows your team down?</h2>
+      <p class="lead" style="margin-top:var(--s-4)">Got a job in Confluence or Jira that takes too long, or that you do by hand every week? Tell us about it. We read every idea, and the problems many teams share are the ones we look at next.</p>
+      <ol class="next-list">
+        <li><i class="n">1</i><div><b>You describe the problem</b><span>A few lines is enough. No need to design the app.</span></div></li>
+        <li><i class="n">2</i><div><b>We read it</b><span>If you leave your email, we may ask a question. We aim to reply within 2 business days.</span></div></li>
+        <li><i class="n">3</i><div><b>If we build it, you hear first</b><span>We only email you about your idea. No newsletters.</span></div></li>
+      </ol>
+    </div>
+    <div class="card idea-card" data-idea>
+      <form novalidate data-idea-form>
+        <div class="field">
+          <span class="label" id="idea-tool">Where does it happen?</span>
+          <div class="chips" role="group" aria-labelledby="idea-tool" data-idea-tool>
+            <button type="button" class="chip" aria-pressed="true">Confluence</button>
+            <button type="button" class="chip" aria-pressed="false">Jira</button>
+            <button type="button" class="chip" aria-pressed="false">Both</button>
+            <button type="button" class="chip" aria-pressed="false">Something else</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="idea-text">What would you like to be easier?</label>
+          <textarea class="textarea" id="idea-text" maxlength="1000" placeholder="For example: every Friday I copy the status table from 12 project pages into one report by hand."></textarea>
+          <div class="chips">
+            <span class="hint" style="align-self:center">Need a start?</span>
+            <button type="button" class="chip ghost" data-example="Every week I copy tables from many pages into one report by hand.">Weekly reports</button>
+            <button type="button" class="chip ghost" data-example="Old pages pile up and nobody knows which ones are out of date.">Out-of-date pages</button>
+            <button type="button" class="chip ghost" data-example="We keep the same checklist in many pages and update each one by hand.">Repeated checklists</button>
+          </div>
+          <div class="count"><span data-idea-count>0</span> / 1000</div>
+        </div>
+        <div class="field">
+          <label for="idea-mail">Your email <span class="hint">optional, only if you'd like a reply</span></label>
+          <input class="input" id="idea-mail" type="email" autocomplete="email" placeholder="you@company.com">
+        </div>
+        <div class="form-foot">
+          <span class="small">Opens your email app with your idea filled in. You press send.</span>
+          <button class="btn btn-primary" type="submit">Send idea <span class="arrow" aria-hidden="true">→</span></button>
+        </div>
+        <p class="form-error" role="alert" data-idea-error></p>
+      </form>
+      <div data-idea-done hidden>
+        <div class="done-tick" aria-hidden="true">✓</div>
+        <h3>Your email app should now be open</h3>
+        <p class="muted" style="margin-top:var(--s-2)">Your idea is filled in, ready to send to support@brackle.dev. Thank you.</p>
+        <p class="small muted" style="margin-top:var(--s-5)">Nothing opened? Copy your idea and send it from any email account.</p>
+        <div class="btn-row" style="margin-top:var(--s-3)">
+          <button class="btn btn-secondary btn-sm" type="button" data-copy="idea">Copy my idea</button>
+          <button class="btn btn-secondary btn-sm" type="button" data-copy="email">Copy email address</button>
+          <button class="btn btn-sm" type="button" data-idea-reset style="color:var(--muted)">Write another</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></section>
 <section class="section-tight"><div class="wrap"><div class="cta-band">
-  <div><h2>Have a question or an idea?</h2><p>Tell us what you need from Confluence. We read every message.</p></div>
+  <div><h2>Have a question?</h2><p>Email the team that builds our apps. We aim to reply within 2 business days.</p></div>
   <div class="btn-row"><a class="btn btn-light" href="mailto:support@brackle.dev">Email us <span class="arrow" aria-hidden="true">→</span></a><a class="btn btn-outline-light" href="/support/">Support</a></div>
 </div></div></section>
 
@@ -118,13 +205,12 @@
         <h2>Company</h2>
         <ul>
           <li><a href="/about/">About</a></li>
-          <li><a href="/atlassian/apps/table-exporter/privacy/">Privacy policy</a></li>
-          <li><a href="/atlassian/apps/table-exporter/terms/">Terms of use</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Brackle</span>
+      <span>© 2026 Brackle · Table Exporter <a href="/atlassian/apps/table-exporter/privacy/">privacy policy</a> and <a href="/atlassian/apps/table-exporter/terms/">terms of use</a></span>
       <span>Atlassian, Confluence and Jira are trademarks of Atlassian. Brackle is an independent company.</span>
     </div>
   </div>
