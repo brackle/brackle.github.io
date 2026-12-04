@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://brackle.dev/sitemap.xml
