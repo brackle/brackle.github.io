@@ -1,13 +1,10 @@
-// Light / dark theme toggle. With no saved choice the visitor's system setting decides.
+// Light / dark theme toggle. The site opens in the light theme; a visitor who picks dark keeps it.
 // The choice is kept in this browser only (localStorage); it is never sent anywhere.
 (function () {
   var root = document.documentElement;
-  var dark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 
   function current() {
-    var set = root.getAttribute('data-theme');
-    if (set === 'light' || set === 'dark') return set;
-    return dark && dark.matches ? 'dark' : 'light';
+    return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
   }
 
   function label(button) {
