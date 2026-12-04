@@ -456,3 +456,24 @@ footer.site { border-top: 1px solid var(--line); background: var(--bg-soft); pad
 .mode-top b { color: var(--ink); font-size: 16px; }
 .mode-tag { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--good); }
 .mode-tag.paid { color: var(--accent); }
+
+/* ---------- Work with us: choice row + one combined card ---------- */
+.mode-row { grid-template-columns: 1fr 1fr; margin-top: 0; margin-bottom: var(--s-5); }
+.mode-row .mode-card { padding: var(--s-5) var(--s-6); }
+.work-box { display: grid; grid-template-columns: 3fr 2fr; padding: 0; overflow: hidden; align-items: stretch; }
+.work-form { padding: var(--s-7); min-width: 0; }
+.work-steps { padding: var(--s-7); background: var(--bg-soft); border-left: 1px solid var(--line); }
+.work-steps .next-list { margin-top: var(--s-5); }
+.work-box .form-foot { flex-wrap: nowrap; }
+.work-box .form-foot .small { flex: 1; max-width: none; }
+.work-box .form-foot .btn { flex-shrink: 0; white-space: nowrap; }
+@media (max-width: 860px) {
+  .mode-row { grid-template-columns: 1fr; }
+  .work-box { grid-template-columns: 1fr; }
+  .work-form, .work-steps { padding: var(--s-5); }
+  .work-steps { border-left: 0; border-top: 1px solid var(--line); }
+}
+@media (max-width: 480px) {
+  .work-box .form-foot { flex-wrap: wrap; }
+  .work-box .form-foot .btn { width: 100%; }
+}
