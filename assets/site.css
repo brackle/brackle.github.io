@@ -435,3 +435,12 @@ footer.site { border-top: 1px solid var(--line); background: var(--bg-soft); pad
   .mobile-nav { justify-content: space-between; padding-left: var(--s-3); padding-right: var(--s-3); gap: 0; }
   .mobile-nav a { padding: var(--s-1) 7px; }
 }
+
+/* ---------- Home: ways we help, linked cards ---------- */
+.paths { margin-top: var(--s-8); }
+.card-link { display: block; text-decoration: none; color: inherit; transition: border-color .15s, box-shadow .15s, transform .15s; }
+.card-link:hover { border-color: var(--accent-line); box-shadow: var(--shadow-md); transform: translateY(-2px); color: inherit; }
+.card-link h3 { color: var(--ink); }
+.card-link .more { display: inline-flex; gap: var(--s-2); margin-top: var(--s-4); color: var(--accent); font-weight: 600; font-size: 15px; }
+.demo-block { margin-top: var(--s-9); scroll-margin-top: 96px; }
+#apps, #custom, #ideas { scroll-margin-top: 72px; }

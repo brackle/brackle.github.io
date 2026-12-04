@@ -89,6 +89,32 @@
     <tr><td><strong>CSV</strong></td><td>Opens in Excel, Google Sheets and other tools. Choose comma, semicolon or tab. Several tables come as a zip with one file each.</td></tr>
     <tr><td><strong>JSON</strong></td><td>Simple rows, one object per table row, for developers and scripts.</td></tr>
   </table></div>
+  <div id="try-it" class="demo-block">
+  <div class="section-head"><div class="eyebrow">Try it</div><h2>See an export before you install</h2><p>A sample Confluence table. Pick a format to see what Table Exporter gives you. This demo uses made-up data and runs in your browser.</p></div>
+  <div class="demo" data-demo>
+    <div class="card">
+      <p class="small muted" style="margin-bottom:var(--s-3)">On the Confluence page</p>
+      <div class="xl-wrap"><table class="demo-table">
+        <tr><th scope="col">Task</th><th scope="col">Owner</th><th scope="col">Status</th><th scope="col">Due</th></tr>
+        <tr><td>New homepage</td><td>Priya Shah</td><td><span class="lozenge lz-done">DONE</span></td><td>2 Dec 2026</td></tr>
+        <tr><td>Pricing page</td><td>Maria Lopez</td><td><span class="lozenge lz-prog">IN PROGRESS</span></td><td>10 Dec 2026</td></tr>
+        <tr><td>Blog migration</td><td>Tom Becker</td><td><span class="lozenge lz-risk">AT RISK</span></td><td>12 Dec 2026</td></tr>
+      </table></div>
+    </div>
+    <div class="card">
+      <div class="tabs" role="group" aria-label="Export format">
+        <button type="button" data-format="xlsx" aria-pressed="true">Excel</button>
+        <button type="button" data-format="csv" aria-pressed="false">CSV</button>
+        <button type="button" data-format="json" aria-pressed="false">JSON</button>
+      </div>
+      <div data-demo-out aria-live="polite"></div>
+      <div class="form-foot" style="margin-top:var(--s-4)">
+        <span class="small" data-demo-note></span>
+        <button class="btn btn-secondary btn-sm" type="button" data-demo-download hidden>Download sample</button>
+      </div>
+    </div>
+  </div>
+</div>
 </div></section>
 
 <section class="section section-soft"><div class="wrap">
