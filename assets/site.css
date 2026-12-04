@@ -477,3 +477,44 @@ footer.site { border-top: 1px solid var(--line); background: var(--bg-soft); pad
   .work-box .form-foot { flex-wrap: wrap; }
   .work-box .form-foot .btn { width: 100%; }
 }
+
+/* ---------- Breadcrumbs: one trail, current page last and not a link ---------- */
+.crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s-2); }
+.crumbs li { display: inline-flex; align-items: center; gap: var(--s-2); }
+.crumbs li + li::before { content: "/"; color: var(--faint); }
+.crumbs [aria-current="page"] { color: var(--text); }
+@media (max-width: 720px) {
+  /* Phones: no wrapping; show only the step before, as a back link */
+  .crumbs li { display: none; }
+  .crumbs li:nth-last-child(2) { display: inline-flex; }
+  .crumbs li:nth-last-child(2)::before { content: none; }
+  .crumbs li:nth-last-child(2) a { display: inline-flex; align-items: center; gap: var(--s-1); min-height: 44px; }
+  .crumbs li:nth-last-child(2) a::before { content: "‹"; font-size: 18px; line-height: 1; }
+  .page-head .crumbs { margin: calc(var(--s-3) * -1) 0 var(--s-2); }
+}
+
+/* ---------- Hubs: apps grouped by platform ---------- */
+.platform + .platform { margin-top: var(--s-8); }
+.platform-head { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--s-4); flex-wrap: wrap; margin-bottom: var(--s-5); }
+.platform-head h2 { font-size: clamp(24px, 2.6vw, 30px); }
+.platform-head p { color: var(--muted); margin-top: var(--s-2); }
+.app-tile { display: flex; flex-direction: column; }
+.app-tile .app-title h3 { margin: 0; }
+.app-tile .badge { align-self: flex-start; height: auto; min-height: 28px; padding-top: 3px; padding-bottom: 3px; line-height: 1.35; }
+.app-tile > p { margin-top: var(--s-4); }
+.app-tile-links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); margin-top: auto; padding-top: var(--s-5); font-size: 15px; }
+.app-tile-links a:not(.btn) { color: var(--muted); text-decoration: none; font-weight: 500; }
+.app-tile-links a:not(.btn):hover { color: var(--ink); text-decoration: underline; }
+
+/* ---------- Security: report card ---------- */
+.report-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-7); padding: var(--s-7); box-shadow: var(--shadow-md); }
+.report-card h2 { font-size: clamp(24px, 2.6vw, 30px); margin-bottom: var(--s-3); }
+.report-card > div > p { color: var(--text); }
+.report-card .ticks { margin-top: var(--s-3); }
+.report-card .note { margin-bottom: 0; }
+@media (max-width: 860px) { .report-card { grid-template-columns: 1fr; gap: var(--s-5); padding: var(--s-5); } }
+
+/* ---------- Footer: five columns, legal grouped by app ---------- */
+.footer-grid { grid-template-columns: 2fr repeat(4, minmax(0, 1fr)); }
+.footer-app { color: var(--text); font-size: 14px; font-weight: 500; line-height: 1.4; margin: 0 0 var(--s-2); }
+@media (max-width: 960px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
