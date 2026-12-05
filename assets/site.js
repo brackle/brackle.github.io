@@ -132,3 +132,19 @@
   });
   render();
 })();
+
+// Help button: a link to our help center, in the corner of every page. It is a plain link: it loads nothing
+// from other companies' servers and sets no cookies. The help center opens in a new tab.
+(function () {
+  if (document.querySelector('.help-fab')) return;
+  var a = document.createElement('a');
+  a.className = 'help-fab';
+  a.href = 'https://brackle-support.atlassian.net/servicedesk/customer/portals';
+  a.target = '_blank';
+  a.rel = 'noopener';
+  a.setAttribute('aria-label', 'Help: open the Brackle help center (opens in a new tab)');
+  a.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" ' +
+    'stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8 1c0 ' +
+    '1.7-2.4 2.2-2.4 3.7"/><path d="M12 17h.01"/></svg><span>Help</span>';
+  document.body.appendChild(a);
+})();
