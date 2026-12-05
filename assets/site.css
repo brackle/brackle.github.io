@@ -518,3 +518,16 @@ footer.site { border-top: 1px solid var(--line); background: var(--bg-soft); pad
 .footer-grid { grid-template-columns: 2fr repeat(4, minmax(0, 1fr)); }
 .footer-app { color: var(--text); font-size: 14px; font-weight: 500; line-height: 1.4; margin: 0 0 var(--s-2); }
 @media (max-width: 960px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+
+/* ---------- Help button (bottom-right corner of every page; a plain link to the help center) ---------- */
+.help-fab { position: fixed; right: var(--s-5); bottom: var(--s-5); z-index: 50; display: inline-flex; align-items: center;
+  gap: var(--s-2); min-height: 44px; padding: 0 var(--s-5) 0 var(--s-4); border-radius: var(--r-pill);
+  background: var(--accent); color: var(--on-accent); font: 600 15px/1 var(--font); text-decoration: none;
+  box-shadow: var(--shadow-md); transition: background .15s, transform .15s; }
+.help-fab:hover { background: var(--accent-hover); color: var(--on-accent); transform: translateY(-1px); }
+.help-fab:focus-visible { outline-offset: 3px; border-radius: var(--r-pill); }
+.help-fab svg { width: 20px; height: 20px; flex-shrink: 0; }
+@media (max-width: 640px) { .help-fab { right: var(--s-4); bottom: var(--s-4); } }
+@media print { .help-fab { display: none; } }
+/* Room under the footer so the Help button never covers its last line. */
+footer.site .footer-bottom { padding-bottom: var(--s-8); }
